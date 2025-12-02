@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse Essentials- Premium Gaming Mice</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="page">
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">Mouse Essentials</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="login-container">
+                <div class="login-form">
+                    <h2>Login to Mouse Essentials</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-type">User Type</label>
+                            <select id="user-type" name="user-type">
+                                <option value="customer">Customer</option>
+                                <option value="staff">Staff</option>
+                                <option value="admin">Administrator</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Page (Customer) -->
+    <div id="main-page" class="page hidden">
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">Mouse Essentials</div>
+                    <nav>
+                        <ul>
+                            <li><a href="#" id="home-link">Home</a></li>
+                            <li><a href="#" id="cart-link">Cart (<span id="cart-count">0</span>)</a></li>
+                            <li><a href="#" id="orders-link">My Orders</a></li>
+                        </ul>
+                    </nav>
+                    <div class="user-info">
+                        <span id="user-welcome">Welcome!</span>
+                        <button id="logout-btn" class="btn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Home Section -->
+            <div id="home-section" class="page-section">
+                <h1 class="text-center mt-20">Premium Gaming Mice</h1>
+                <p class="text-center mb-20">Find the perfect gaming mouse to elevate your gameplay</p>
+                
+                <div class="products-grid" id="products-container">
+                    <!-- Products will be dynamically added here -->
+                </div>
+            </div>
+
+            <!-- Cart Section -->
+            <div id="cart-section" class="page-section hidden">
+                <h1 class="text-center mt-20">Your Cart</h1>
+                
+                <div class="cart-container" id="cart-container">
+                    <!-- Cart items will be dynamically added here -->
+                </div>
+                
+                <div class="cart-total">
+                    Total: $<span id="cart-total">0.00</span>
+                </div>
+                
+                <div class="text-center mt-20">
+                    <button id="checkout-btn" class="btn">Proceed to Checkout</button>
+                </div>
+            </div>
+
+            <!-- Checkout Section -->
+            <div id="checkout-section" class="page-section hidden">
+                <h1 class="text-center mt-20">Checkout</h1>
+                
+                <div class="checkout-container">
+                    <div class="checkout-summary">
+                        <h3>Order Summary</h3>
+                        <div id="checkout-items">
+                            <!-- Checkout items will be dynamically added here -->
+                        </div>
+                        <div class="checkout-total">
+                            <strong>Total: $<span id="checkout-total">0.00</span></strong>
+                        </div>
+                    </div>
+                    
+                    <div class="checkout-form">
+                        <h3>Shipping Information</h3>
+                        <form id="shipping-form">
+                            <div class="form-group">
+                                <label for="full-name">Full Name</label>
+                                <input type="text" id="full-name" name="full-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Address</label>
+                                <input type="text" id="address" name="address" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" name="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="zip">ZIP Code</label>
+                                <input type="text" id="zip" name="zip" required>
+                            </div>
+                        </form>
+                        
+                        <h3>Payment Method</h3>
+                        <div class="payment-methods">
+                            <div class="payment-option">
+                                <input type="radio" id="paypal" name="payment-method" value="paypal" checked>
+                                <label for="paypal">
+                                    <img src="https://www.paypalobjects.com/webstatic/mktg/logo/pp_cc_mark_111x69.jpg" alt="PayPal">
+                                    <span>PayPal</span>
+                                </label>
+                            </div>
+                            <div class="payment-option">
+                                <input type="radio" id="cash" name="payment-method" value="cash">
+                                <label for="cash">
+                                    <div class="cash-icon">$</div>
+                                    <span>Cash on Delivery</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="checkout-actions">
+                            <button id="place-order-btn" class="btn">Place Order</button>
+                            <button id="back-to-cart-btn" class="btn btn-secondary">Back to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders-section" class="page-section hidden">
+                <h1 class="text-center mt-20">My Orders</h1>
+                
+                <div class="cart-container">
+                    <div id="orders-container">
+                        <!-- Orders will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staff Page -->
+    <div id="staff-page" class="page hidden">
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">Mouse Essentials - Staff</div>
+                    <div class="user-info">
+                        <span id="staff-welcome">Welcome, Staff</span>
+                        <button id="staff-logout-btn" class="btn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <h1 class="text-center mt-20">Order Management</h1>
+            
+            <div class="cart-container">
+                <div id="staff-orders-container">
+                    <!-- Orders for staff will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Page -->
+    <div id="admin-page" class="page hidden">
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">Mouse Essentials - Admin</div>
+                    <div class="user-info">
+                        <span id="admin-welcome">Welcome, Administrator!</span>
+                        <button id="admin-logout-btn" class="btn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <h1 class="text-center mt-20">Administrator Panel</h1>
+            
+            <div class="admin-panel">
+                <div class="admin-tabs">
+                    <div class="admin-tab active" data-tab="products">Manage Products</div>
+                    <div class="admin-tab" data-tab="users">Manage Users</div>
+                </div>
+                
+                <div id="products-tab" class="admin-content active">
+                    <h2>Products</h2>
+                    <button id="add-product-btn" class="btn mb-20">Add New Product</button>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-table">
+                            <!-- Products will be dynamically added here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="users-tab" class="admin-content">
+                    <h2>Users</h2>
+                    <button id="add-user-btn" class="btn mb-20">Add New User</button>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Role</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-table">
+                            <!-- Users will be dynamically added here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="order-confirmation-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Order Confirmation</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="order-confirmation-content">
+                    <!-- Order confirmation details will be dynamically added here -->
+                </div>
+                <div class="text-center mt-20">
+                    <button id="continue-shopping-btn" class="btn">Continue Shopping</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Mouse Essentials</h3>
+                    <p>Your ultimate destination for premium gaming mice and accessories.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>Email: support@Mouse Essentials.com</li>
+                        <li>Phone: +1 (555) 123-4567</li>
+                        <li>Address: 123 Gaming Street, Tech City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Mouse Essentials. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
